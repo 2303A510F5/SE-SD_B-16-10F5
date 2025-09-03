@@ -1,11 +1,258 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-   <title>HTML small Tag</title>
+  <meta charset="UTF-8">
+  <title>Animated Auth Website</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-   <h1>GeeksforGeeks</h1>
-   <p>This is some normal text.</p>
-   <p><small>This is some smaller text.</small></p>
+  <nav>
+    <button id="loginNav" class="nav-btn active" onclick="switchPage('login')">Login</button>
+    <button id="registerNav" class="nav-btn" onclick="switchPage('register')">Register</button>
+    <button id="profileNav" class="nav-btn" onclick="switchPage('profile')">Profile</button>
+  </nav>
+  <main>
+    <div class="container">
+      <section id="login" class="card show">
+        <h2>Login</h2>
+        <form onsubmit="return loginUser()">
+          <label>Email <input type="email" id="loginEmail" required></label>
+          <label>Password <input type="password" id="loginPassword" required></label>
+          <button type="submit" class="cta">Login</button>
+        </form>
+        <div id="loginMsg"></div>
+      </section>
+      <section id="register" class="card">
+        <h2>Register</h2>
+        <form onsubmit="return registerUser()">
+          <label>Email <input type="email" id="regEmail" required></label>
+          <label>Password <input type="password" id="regPassword" required></label>
+          <button type="submit" class="cta">Register</button>
+        </form>
+        <div id="registerMsg"></div>
+      </section>
+      <section id="profile" class="card">
+        <h2>Profile</h2>
+        <div id="profileInfo"></div>
+        <button onclick="logout()" class="cta secondary">Logout</button>
+      </section>
+    </div>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Montserrat', Arial, sans-serif;
+  background: linear-gradient(120deg, #e6f0ff 0%, #ffffff 100%);
+  color: #2c3e50;
+}
+
+/* Navigation */
+nav {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  gap: 16px;
+}
+.nav-btn {
+  background: transparent;
+  border: 2px solid #1e90ff;
+  color: #1e90ff;
+  border-radius: 22px;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+.nav-btn.active,
+.nav-btn:hover {
+  background: #1e90ff;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(30,144,255,0.25);
+}
+
+/* Main container */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 78vh;
+}
+
+.container {
+  position: relative;
+  width: 360px;
+  perspective: 1500px;
+  margin-top: 30px;
+}
+
+/* Card styling */
+.card {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  padding: 36px 28px 28px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  opacity: 0;
+  transform: scale(1.05) translateY(40px) rotateY(16deg);
+  pointer-events: none;
+  transition: opacity 0.55s cubic-bezier(.55,.33,.19,1), 
+              transform 0.55s cubic-bezier(.55,.33,.19,1);
+  z-index: 1;
+}
+
+.card.show {
+  opacity: 1;
+  transform: scale(1) translateY(0) rotateY(0);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.card h2 {
+  font-size: 1.9rem;
+  color: #1e90ff;
+  font-weight: 700;
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+/* Form elements */
+label {
+  font-weight: 600;
+  color: #34495e;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input[type=email], input[type=password] {
+  padding: 13px;
+  border-radius: 10px;
+  border: 2px solid #dce6f7;
+  margin-bottom: 20px;
+  font-size: 1rem;
+  transition: border 0.3s;
+}
+input:focus {
+  border: 2px solid #1e90ff;
+  outline: none;
+}
+
+/* Call-to-action buttons */
+.cta {
+  background: linear-gradient(90deg, #1e90ff 0%, #4facfe 100%);
+  color: #fff;
+  padding: 13px;
+  border-radius: 10px;
+  font-weight: 600;
+  border: none;
+  font-size: 1.05rem;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(30,144,255,0.25);
+}
+
+.cta.secondary {
+  background: #f5f6fa;
+  color: #34495e;
+  margin-top: 22px;
+}
+
+/* Messages */
+#loginMsg, #registerMsg {
+  margin-top: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: #e74c3c;
+  min-height: 24px;
+}
+
+#profileInfo {
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+/* Mobile responsive */
+@media (max-width: 500px) {
+  main { min-height: unset; margin-top: 45px; }
+  .container { max-width: 96vw; width: 96vw; }
+  .card { padding: 22px 6vw; max-width: 98vw; }
+  nav { flex-direction: column; gap: 8px; }
+}
+function switchPage(page) {
+  const pages = ['login', 'register', 'profile'];
+  pages.forEach(p => {
+    document.getElementById(p).classList.remove('show');
+    document.getElementById(p + 'Nav').classList.remove('active');
+  });
+  document.getElementById(page).classList.add('show');
+  document.getElementById(page + 'Nav').classList.add('active');
+  if(page === 'profile') loadProfile();
+}
+
+function registerUser() {
+  const email = document.getElementById('regEmail').value;
+  const password = document.getElementById('regPassword').value;
+  if (localStorage.getItem('user_' + email)) {
+    document.getElementById('registerMsg').innerText = 'Email already registered.';
+    return false;
+  }
+  localStorage.setItem('user_' + email, JSON.stringify({ email, password }));
+  document.getElementById('registerMsg').innerText = 'Registered successfully. You can now login!';
+  setTimeout(() => { switchPage('login'); }, 1000);
+  return false;
+}
+function switchPage(page) {
+  const pages = ['login', 'register', 'profile'];
+  pages.forEach(p => {
+    document.getElementById(p).classList.remove('show');
+    document.getElementById(p + 'Nav').classList.remove('active');
+  });
+  document.getElementById(page).classList.add('show');
+  document.getElementById(page + 'Nav').classList.add('active');
+  if(page === 'profile') loadProfile();
+}
+
+
+function loginUser() {
+  const email = document.getElementById('loginEmail').value;
+  const password = document.getElementById('loginPassword').value;
+  const user = JSON.parse(localStorage.getItem('user_' + email));
+  if (user && user.password === password) {
+    localStorage.setItem('currentUser', email);
+    switchPage('profile');
+  } else {
+    document.getElementById('loginMsg').innerText = 'Invalid login!';
+  }
+  return false;
+}
+
+function loadProfile() {
+  const email = localStorage.getItem('currentUser');
+  document.getElementById('profileInfo').innerText = email ? 'Logged in as: ' + email : 'No user logged in.';
+}
+
+function logout() {
+  localStorage.removeItem('currentUser');
+  switchPage('login');
+}
+
+switchPage('login');
